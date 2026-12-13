@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Свечников Никита — персональный фитнес-тренер</title>
+<meta name="description" content="Персональные тренировки с фитнес-тренером Свечниковым Никитой. Программы снижения веса, набора мышечной массы и общей физической подготовки.">
+<style>
+  :root{
+    --accent:#f25c1e;      /* фирменный оранжевый */
+    --dark:#14181c;
+    --light:#f7f5f2;
+    --grey:#6b7177;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Segoe UI',Arial,sans-serif;color:var(--dark);background:var(--light);line-height:1.65;}
+  img{max-width:100%;display:block;}
+  h1,h2,h3{line-height:1.25;}
+  h2{font-size:clamp(1.5rem,4vw,2.2rem);margin-bottom:1.2rem;}
+  h2 span{color:var(--accent);}
+  section{padding:72px 20px;}
+  .wrap{max-width:1100px;margin:0 auto;}
+
+  /* ---------- Шапка ---------- */
+  header{
+    position:sticky;top:0;z-index:100;
+    background:var(--dark);
+    box-shadow:0 2px 12px rgba(0,0,0,.25);
+  }
+  .header-inner{
+    max-width:1100px;margin:0 auto;padding:12px 20px;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+  }
+  .logo{color:#fff;font-weight:800;font-size:1.1rem;letter-spacing:.5px;text-decoration:none;white-space:nowrap;}
+  .logo span{color:var(--accent);}
+
+  nav.main-nav{display:flex;gap:8px;}
+  nav.main-nav a{
+    color:#d8dce0;text-decoration:none;font-weight:600;font-size:.95rem;
+    padding:8px 14px;border-radius:8px;transition:background .25s,color .25s;
+  }
+  nav.main-nav a:hover{background:var(--accent);color:#fff;}
+
+  .burger{
+    display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:8px;
+  }
+  .burger span{width:26px;height:3px;background:#fff;border-radius:2px;transition:.3s;}
+
+  /* ---------- Герой ---------- */
+  #hero{
+    background:linear-gradient(135deg,var(--dark) 0%,#2a3038 100%);
+    color:#fff;
+    display:flex;align-items:center;
+    min-height:calc(100vh - 62px);
+  }
+  .hero-grid{
+    max-width:1100px;margin:0 auto;padding:48px 20px;
+    display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;
+  }
+  .hero-grid h1{font-size:clamp(1.9rem,5vw,3rem);margin-bottom:14px;}
+  .hero-grid h1 em{font-style:normal;color:var(--accent);}
+  .hero-grid p{color:#c9cfd5;margin-bottom:26px;max-width:520px;}
+  .btn{
+    display:inline-block;background:var(--accent);color:#fff;
+    padding:14px 34px;border-radius:10px;text-decoration:none;
+    font-weight:700;font-size:1.05rem;transition:transform .2s,box-shadow .2s;
+  }
+  .btn:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(242,92,30,.45);}
+  .hero-photo{
+    border-radius:16px;overflow:hidden;
+    box-shadow:0 20px 50px rgba(0,0,0,.4);
+    /* ЗАМЕНИТЕ: положите файл photo.jpg рядом с index.html — здесь будет ваше оригинальное фото */
+  }
+  .hero-facts{display:flex;gap:26px;margin-top:30px;flex-wrap:wrap;}
+  .hero-facts div strong{display:block;font-size:1.5rem;color:var(--accent);}
+  .hero-facts div small{color:#9aa2a9;}
+
+  /* ---------- Обо мне ---------- */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;}
+  .about-grid p{margin-bottom:14px;}
+  .skills{list-style:none;margin-top:8px;}
+  .skills li{
+    padding:10px 0 10px 34px;position:relative;border-bottom:1px solid #e4e0db;
+  }
+  .skills li::before{
+    content:"";position:absolute;left:0;top:14px;width:20px;height:20px;
+    background:var(--accent);
+    -webkit-mask:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="black"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg>') center/contain no-repeat;
+            mask:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="black"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg>') center/contain no-repeat;
+  }
+
+  /* ---------- Портфолио (галерея) ---------- */
+  #portfolio{background:#fff;}
+  .gallery{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:16px;
+  }
+  .gallery figure{position:relative;border-radius:12px;overflow:hidden;}
+  .gallery figcaption{
+    position:absolute;bottom:0;left:0;right:0;
+    background:linear-gradient(transparent,rgba(0,0,0,.75));
+    color:#fff;font-size:.9rem;padding:26px 14px 12px;
+    opacity:0;transition:opacity .3s;
+  }
+  .gallery figure:hover figcaption{opacity:1;}
+
+  /* ---------- Контакты ---------- */
+  .contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:44px;align-items:start;}
+  .contact-list{list-style:none;margin-bottom:22px;}
+  .contact-list li{margin-bottom:12px;font-size:1.05rem;}
+  .contact-list a{color:var(--dark);text-decoration:none;font-weight:600;border-bottom:2px solid var(--accent);}
+  form{background:#fff;border-radius:14px;padding:28px;box-shadow:0 8px 30px rgba(0,0,0,.08);display:grid;gap:14px;}
+  label{font-weight:600;font-size:.9rem;}
+  input,textarea{
+    width:100%;padding:12px 14px;border:2px solid #ddd;border-radius:9px;
+    font:inherit;background:var(--light);transition:border-color .2s;
+  }
+  input:focus,textarea:focus{outline:none;border-color:var(--accent);}
+  input.invalid,textarea.invalid{border-color:#d93025;}
+  .error{color:#d93025;font-size:.85rem;min-height:1.2em;}
+  .success{color:#1a7f37;font-weight:700;font-size:.95rem;}
+  form button{
+    background:var(--accent);color:#fff;border:0;padding:14px;border-radius:9px;
+    font-weight:700;font-size:1rem;cursor:pointer;transition:transform .2s,opacity .2s;
+  }
+  form button:hover{transform:translateY(-2px);}
+  form button:disabled{opacity:.6;cursor:default;transform:none;}
+
+  /* ---------- Футер ---------- */
+  footer{background:var(--dark);color:#aab1b8;padding:40px 20px;}
+  .footer-inner{
+    max-width:1100px;margin:0 auto;
+    display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;
+  }
+  .socials{display:flex;gap:14px;}
+  .socials a{
+    display:inline-flex;width:44px;height:44px;border-radius:50%;
+    background:#2a3038;align-items:center;justify-content:center;transition:background .25s,transform .2s;
+  }
+  .socials a:hover{background:var(--accent);transform:translateY(-3px);}
+  .socials svg{width:22px;height:22px;fill:#fff;}
+  .footer-contacts{font-size:.95rem;}
+  .footer-contacts a{color:#d8dce0;text-decoration:none;}
+  .footer-contacts a:hover{color:var(--accent);}
+
+  /* ---------- Адаптивность ---------- */
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr;text-align:center;}
+    .hero-grid p{margin-left:auto;margin-right:auto;}
+    .hero-facts{justify-content:center;}
+    .about-grid,.contact-grid{grid-template-columns:1fr;}
+  }
+  @media (max-width:700px){
+    nav.main-nav{
+      position:absolute;top:100%;left:0;right:0;
+      background:var(--dark);flex-direction:column;padding:10px 16px 18px;
+      display:none;
+    }
+    nav.main-nav.open{display:flex;}
+    nav.main-nav a{padding:12px 14px;}
+    .burger{display:flex;}
+    section{padding:52px 16px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= ШАПКА И МЕНЮ ================= -->
+<header>
+  <div class="header-inner">
+    <a class="logo" href="#hero">НИКИТА<span>.ФИТ</span></a>
+
+    <nav class="main-nav" id="mainNav" aria-label="Основное меню">
+      <a href="#hero"      onclick="closeMenu()">Главная</a>
+      <a href="#about"     onclick="closeMenu()">Обо мне</a>
+      <a href="#portfolio" onclick="closeMenu()">Портфолио</a>
+      <a href="#contacts"  onclick="closeMenu()">Контакты</a>
+    </nav>
+
+    <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ================= ГЛАВНАЯ ================= -->
+<section id="hero">
+  <div class="hero-grid">
+    <div>
+      <h1>Никита Свечников — <em>ваш персональный фитнес-тренер</em></h1>
+      <p>
+        Помогаю прийти в форму без изнуряющих диет и травмирующих нагрузок.
+        Строю тренировки под вашу цель: снижение веса, набор мышечной массы,
+        восстановление после перерыва или подготовка к первому старту.
+        Занимаемся по научно обоснованным методикам — и результат закрепляется надолго.
+      </p>
+      <a href="#contacts" class="btn">Записаться на тренировку</a>
+      <div class="hero-facts">
+        <div><strong>7+</strong><small>лет опыта</small></div>
+        <div><strong>200+</strong><small>клиентов</small></div>
+        <div><strong>5000+</strong><small>проведённых тренировок</small></div>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <!-- ЗАМЕНИТЕ: ваше оригинальное фото (не стоковое). Файл photo.jpg рядом с index.html -->
+      <img src="photo.jpg" alt="Никита Свечников в тренажёрном зале" loading="eager"
+           onerror="this.outerHTML='<div style=&quot;padding:60px 20px;text-align:center;background:linear-gradient(135deg,#f25c1e,#b33d0e);border-radius:16px;&quot;><svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 24 24&quot; width=&quot;72&quot; height=&quot;72&quot; fill=&quot;white&quot; style=&quot;margin:0 auto&quot;><path d=&quot;M20.57 14.86 22 13.43 20.57 12 17 15.57 8.43 7 12 3.43 10.57 2 9.14 3.43 7.71 2 5.57 4.14 4.14 2.71 2.71 4.14l1.43 1.43L2 7.71l1.43 1.43L2 10.57 3.43 12 7 8.43 15.57 17 12 20.57 13.43 22l1.43-1.43L16.29 22l2.14-2.14 1.43 1.43 1.43-1.43-1.43-1.43L22 16.29l-1.43-1.43z&quot;/></svg><p style=&quot;color:#fff;margin-top:14px;font-weight:600&quot;>Здесь будет ваше фото<br>(файл photo.jpg)</p></div>'">
+    </div>
+  </div>
+</section>
+
+<!-- ================= ОБО МНЕ ================= -->
+<section id="about">
+  <div class="wrap">
+    <h2>Обо <span>мне</span></h2>
+    <div class="about-grid">
+      <div>
+        <p>
+          Меня зовут Никита Свечников, я сертифицированный фитнес-тренер с опытом работы
+          более семи лет. Начинал как самоучка — сам сбросил 18 килограммов и понял,
+          что людям нужны не чудо-программы, а понятный план и поддержка.
+          Прошёл обучение по программе «Персональный тренер фитнес-клуба»,
+          регулярно повышаю квалификацию на курсах по функциональному тренингу
+          и восстановлению после травм.
+        </p>
+        <p>
+          Работаю с клиентами любого уровня: от тех, кто ни разу не открывал зал,
+          до любителей, готовящихся к полумарафону. Мой принцип — нагрузка должна быть
+          посильной, регулярной и, что важно, приносить удовольствие.
+        </p>
+      </div>
+      <ul class="skills">
+        <li>Персональные и парные тренировки в зале и онлайн</li>
+        <li>Снижение веса и коррекция фигуры</li>
+        <li>Набор мышечной массы, силовые программы</li>
+        <li>Восстановление после травм и родов (по мед. показаниям)</li>
+        <li>Составление планов питания без жёстких ограничений</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ПОРТФОЛИО / ГАЛЕРЕЯ ================= -->
+<section id="portfolio">
+  <div class="wrap">
+    <h2>Порт<span>фолио</span></h2>
+    <p style="margin-bottom:26px;color:var(--grey);">Результаты моих клиентов и рабочие моменты тренировок. Наведите на фото, чтобы увидеть описание.</p>
+    <div class="gallery">
+      <!-- ЗАМЕНИТЕ: поставьте свои изображения или оставьте SVG-заглушки -->
+      <figure>
+        <img src="gal1.svg" alt="Тренировка в тренажёрном зале" onerror="this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 220%22%3E%3Crect width=%22300%22 height=%22220%22 fill=%22%23f25c1e%22 rx=%2212%22/%3E%3Ctext x=%22150%22 y=%22115%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-size=%2216%22 fill=%22white%22%3EСиловая тренировка%3C/text%3E%3C/svg%3E'">
+        <figcaption>Силовая подготовка клиента к первому старту в жиме лёжа</figcaption>
+      </figure>
+      <figure>
+        <img src="gal2.svg" alt="Клиентка до и после снижения веса" onerror="this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 220%22%3E%3Crect width=%22300%22 height=%22220%22 fill=%22%232a3038%22 rx=%2212%22/%3E%3Ctext x=%22150%22 y=%22115%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-size=%2216%22 fill=%22white%22%3EМинус 14 кг за 5 месяцев%3C/text%3E%3C/svg%3E'">
+        <figcaption>Анна: минус 14 кг за 5 месяцев без жёстких диет</figcaption>
+      </figure>
+      <figure>
+        <img src="gal3.svg" alt="Функциональная тренировка" onerror="this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 220%22%3E%3Crect width=%22300%22 height=%22220%22 fill=%22%23f25c1e%22 rx=%2212%22/%3E%3Ctext x=%22150%22 y=%22115%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-size=%2216%22 fill=%22white%22%3EФункциональный тренинг%3C/text%3E%3C/svg%3E'">
+        <figcaption>Функциональный тренинг — выносливость и мобильность</figcaption>
+      </figure>
+      <figure>
+        <img src="gal4.svg" alt="Парная тренировка" onerror="this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 220%22%3E%3Crect width=%22300%22 height=%22220%22 fill=%22%232a3038%22 rx=%2212%22/%3E%3Ctext x=%22150%22 y=%22115%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-size=%2216%22 fill=%22white%22%3EПарная тренировка%3C/text%3E%3C/svg%3E'">
+        <figcaption>Парные тренировки — мотивация вдвойне</figcaption>
+      </figure>
+      <figure>
+        <img src="gal5.svg" alt="Онлайн-консультация" onerror="this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 220%22%3E%3Crect width=%22300%22 height=%22220%22 fill=%22%23f25c1e%22 rx=%2212%22/%3E%3Ctext x=%22150%22 y=%22115%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-size=%2216%22 fill=%22white%22%3EОнлайн-сопровождение%3C/text%3E%3C/svg%3E'">
+        <figcaption>Онлайн-сопровождение клиентов из любого города</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= КОНТАКТЫ ================= -->
+<section id="contacts">
+  <div class="wrap contact-grid">
+    <div>
+      <h2>Записаться на <span>тренировку</span></h2>
+      <p style="margin-bottom:20px;">
+        Первая консультация бесплатна: обсудим вашу цель, текущий уровень
+        подготовки и составим план старта. Отвечаю в течение дня.
+      </p>
+      <ul class="contact-list">
+        <!-- ЗАМЕНИТЕ телефон и email на свои -->
+        <li>Телефон: <a href="tel:+79991234567">+7 (999) 123-45-67</a></li>
+        <li>Email: <a href="mailto:nikita.fit@example.ru">nikita.fit@example.ru</a></li>
+        <li>Санкт-Петербург — работаю в фитнес-клубе, возможен выездной формат</li>
+      </ul>
+    </div>
+
+    <form id="contactForm" novalidate>
+      <div>
+        <label for="name">Имя</label>
+        <input type="text" id="name" name="name" placeholder="Ваше имя" required>
+        <div class="error" id="nameError"></div>
+      </div>
+      <div>
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="you@example.ru" required>
+        <div class="error" id="emailError"></div>
+      </div>
+      <div>
+        <label for="message">Сообщение</label>
+        <textarea id="message" name="message" rows="4" placeholder="Расскажите о вашей цели" required></textarea>
+        <div class="error" id="messageError"></div>
+      </div>
+      <button type="submit">Отправить заявку</button>
+      <div class="success" id="formSuccess" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<!-- ================= ФУТЕР ================= -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div style="font-weight:800;color:#fff;margin-bottom:4px;">НИКИТА<span style="color:var(--accent)">.ФИТ</span></div>
+      <div class="footer-contacts">
+        <a href="tel:+79991234567">+7 (999) 123-45-67</a> ·
+        <a href="mailto:nikita.fit@example.ru">nikita.fit@example.ru</a>
+      </div>
+    </div>
+
+    <div class="socials" aria-label="Социальные сети">
+      <!-- ЗАМЕНИТЕ ссылки на свои страницы -->
+      <a href="https://t.me/username" target="_blank" rel="noopener" aria-label="Telegram">
+        <svg viewBox="0 0 24 24"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+      </a>
+      <a href="https://vk.com/username" target="_blank" rel="noopener" aria-label="ВКонтакте">
+        <svg viewBox="0 0 24 24"><path d="M12.79 17.5c-5.13 0-8.06-3.52-8.18-9.39h2.57c.09 4.35 2 6.19 3.52 6.57V8.11h2.42v3.75c1.51-.16 3.1-1.88 3.63-3.75h2.42c-.4 2.32-2.12 4.04-3.34 4.75 1.22.58 3.2 2.07 3.94 4.64h-2.67c-.57-1.79-2-3.18-3.98-3.37v3.37h-.33z"/></svg>
+      </a>
+    </div>
+
+    <div style="font-size:.9rem;">
+      © <span id="year"></span> Свечников Никита. Все права защищены.
+    </div>
+  </div>
+</footer>
+
+<script>
+// Год в копирайте — автоматически актуальный
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// Мобильное меню
+const burger = document.getElementById('burger');
+const nav = document.getElementById('mainNav');
+burger.addEventListener('click', () => {
+  const open = nav.classList.toggle('open');
+  burger.setAttribute('aria-expanded', open);
+});
+function closeMenu(){ nav.classList.remove('open'); burger.setAttribute('aria-expanded','false'); }
+
+// Плавная прокрутка к разделам при клике на пункты меню
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener('click', e => {
+    const target = document.querySelector(link.getAttribute('href'));
+    if (target){
+      e.preventDefault();
+      target.scrollIntoView({ behavior:'smooth', block:'start' });
+    }
+  });
+});
+
+// Валидация формы (включая проверку наличия @ в email)
+const form = document.getElementById('contactForm');
+const emailInput = document.getElementById('email');
+
+function validateEmail(value){
+  const at = value.indexOf('@');
+  return value.length > 0 && at > 0 && at < value.length - 1 && !value.includes(' ');
+}
+
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  let ok = true;
+
+  const name = document.getElementById('name');
+  const message = document.getElementById('message');
+  const success = document.getElementById('formSuccess');
+  success.textContent = '';
+
+  if (!name.value.trim()){ setError('nameError','Введите имя'); name.classList.add('invalid'); ok = false; }
+  else { setError('nameError',''); name.classList.remove('invalid'); }
+
+  if (!validateEmail(emailInput.value.trim())){
+    setError('emailError','Email должен содержать символ @ (например, you@example.ru)');
+    emailInput.classList.add('invalid'); ok = false;
+  } else { setError('emailError',''); emailInput.classList.remove('invalid'); }
+
+  if (message.value.trim().length < 5){ setError('messageError','Напишите пару слов о цели'); message.classList.add('invalid'); ok = false; }
+  else { setError('messageError',''); message.classList.remove('invalid'); }
+
+  if (ok){
+    success.textContent = 'Спасибо! Заявка принята — свяжусь с вами в течение дня.';
+    form.reset();
+    // Для реальной отправки подключите Formspree: https://formspree.io
+  }
+});
+
+// Живая валидация email при вводе
+emailInput.addEventListener('input', () => {
+  const err = document.getElementById('emailError');
+  if (emailInput.value && !validateEmail(emailInput.value.trim())){
+    err.textContent = 'Проверьте адрес: не хватает символа @';
+  } else {
+    err.textContent = '';
+  }
+});
+
+function setError(id, text){ document.getElementById(id).textContent = text; }
+</script>
+</body>
+</html>
